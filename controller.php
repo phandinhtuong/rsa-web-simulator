@@ -6,8 +6,8 @@
 <title>controller</title></head>
     <body>
         <?php
-        $testInput = $_GET['testInput'];
-        print("Input : $testInput");
+        $testInput = $_GET['testInput'] ?? '';
+        print('Input : ' . htmlspecialchars($testInput, ENT_QUOTES, 'UTF-8'));
         ?>
     </body>
 </html>

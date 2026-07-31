@@ -5,11 +5,13 @@
 <meta content="utf-8" http-equiv="encoding">
 
     <title>RSA-Web</title>
+    <script src="textNumberTrans.js" defer></script>
   </head>
   <body>
       <h1>RSA Web</h1>
+      <p><strong>Coursework demo only:</strong> textbook RSA without padding is not secure for real data.</p>
     <div>
-        <h5>Input text:</h5></br>
+        <h5>Input text:</h5><br>
         <input type="text" id="inputText" name="inputText">
     </div>
     <div>
@@ -24,7 +26,7 @@
     </div>
     <div>
         <h5>Output:</h5><br>
-        <input type="text" id="output" name="output">
+        <textarea id="output" name="output" readonly></textarea>
     </div>
     <form action="controller.php" method="GET">
         <input type="text" id="testInput" name="testInput"><br>
