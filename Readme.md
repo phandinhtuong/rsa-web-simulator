@@ -1,3 +1,33 @@
+# RSA Lab
+
+An interactive, static reconstruction of the original RSA-Web coursework project.
+It encrypts UTF-8 text with a public RSA key and demonstrates cryptanalysis by
+factoring a deliberately small modulus, recovering the private key, and decrypting
+the ciphertext—all inside the browser.
+
+**Live site:** https://phandinhtuong.github.io/rsa-web-simulator/
+
+> Textbook RSA without padding is not secure for real data. This repository is an
+> educational visualization only.
+
+## Run locally
+
+Serve the repository with any static server, for example:
+
+```powershell
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+## Test
+
+```powershell
+node --test
+```
+
+## Original requirement notes
+
 Requirement:
     Encryption: 
         Input: plain text, public key (e,n)
