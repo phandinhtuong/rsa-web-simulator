@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+    <meta content="utf-8" http-equiv="encoding">
+    <title>controller</title>
+  </head>
+  <body>
+    <span id="controllerOutput"></span>
+    <script>
+      const input = new URLSearchParams(window.location.search).get("testInput") || "";
+      document.getElementById("controllerOutput").textContent = "Input : " + input;
+    </script>
+  </body>
+</html>
