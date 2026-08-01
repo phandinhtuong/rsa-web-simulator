@@ -81,27 +81,40 @@ function decrypt() {
   return new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(bytes));
 }
 
-function showResult(operation) {
+function setStatus(message, isError) {
+  document.getElementById("statusMessage").textContent = message;
+  document.getElementById("outputPanel").classList.toggle("is-error", isError);
+}
+
+function showResult(operation, successMessage) {
   try {
     document.getElementById("output").value = operation();
+    setStatus(successMessage, false);
   } catch (error) {
     document.getElementById("output").value = "Error: " + error.message;
+    setStatus(error.message, true);
   }
 }
 
-document.getElementById("encryptButton").addEventListener("click", () => showResult(encrypt));
-document.getElementById("decryptButton").addEventListener("click", () => showResult(decrypt));
+document.getElementById("encryptButton").addEventListener("click", () => {
+  showResult(encrypt, "Encryption completed");
+});
+document.getElementById("decryptButton").addEventListener("click", () => {
+  showResult(decrypt, "Key recovered and message decrypted");
+});
 
 document.getElementById("loadExampleButton").addEventListener("click", () => {
   document.getElementById("inputText").value = "HELLO";
   document.getElementById("inputE").value = "17";
   document.getElementById("inputN").value = "3233";
   document.getElementById("output").value = "";
+  setStatus("Example loaded — select Encrypt message", false);
 });
 
 document.getElementById("useOutputButton").addEventListener("click", () => {
   const output = document.getElementById("output").value;
   if (output && !output.startsWith("Error:")) {
     document.getElementById("inputText").value = output;
+    setStatus("Output copied to the message field", false);
   }
 });

@@ -1,121 +1,158 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
-    <meta content="utf-8" http-equiv="encoding">
-    <title>RSA-Web</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A browser-based RSA encryption and cryptanalysis coursework simulator.">
+    <title>RSA Web</title>
+    <link rel="stylesheet" href="styles.css">
     <script src="textNumberTrans.js" defer></script>
   </head>
   <body>
-    <h1>RSA Web</h1>
-    <p><strong>Coursework demo only:</strong> textbook RSA without padding is not secure for real data.</p>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#top" aria-label="RSA Web home"><span class="brand-mark">R</span><span>RSA Web</span></a>
+        <div class="workspace-switcher">
+          <span class="workspace-icon">RW</span>
+          <span><small>Workspace</small><strong>Cryptography Lab</strong></span>
+          <span>⌄</span>
+        </div>
+        <nav class="side-nav" aria-label="Page sections">
+          <p>Workspace</p>
+          <a class="active" href="#simulator"><span>⌘</span>Simulator</a>
+          <a href="#quick-start"><span>✓</span>Quick start</a>
+          <a href="#mechanism"><span>↗</span>Mechanism</a>
+          <a href="#input-rules"><span>≡</span>Input rules</a>
+        </nav>
+        <div class="sidebar-note">
+          <span>!</span>
+          <p><strong>Learning environment</strong>Textbook RSA without padding is not secure for real data.</p>
+        </div>
+      </aside>
 
-    <section aria-labelledby="quick-start-heading">
-      <h2 id="quick-start-heading">Quick start</h2>
-      <p>
-        This page demonstrates both <strong>RSA encryption</strong> and a simple
-        <strong>cryptanalysis attack</strong> against small teaching keys. Use the included
-        example first:
-      </p>
-      <ol>
-        <li>Leave <strong>e = 17</strong> and <strong>n = 3233</strong>.</li>
-        <li>Enter <strong>HELLO</strong> in <em>Input text / ciphertext</em>.</li>
-        <li>
-          Select <strong>Encrypt</strong>. The output will be
-          <code>3000 28 2726 2726 1307</code>.
-        </li>
-        <li>Select <strong>Use output as input</strong>, then select <strong>Decrypt</strong>.</li>
-        <li>The output will return to <strong>HELLO</strong>.</li>
-      </ol>
-      <button type="button" id="loadExampleButton">Load HELLO example</button>
-    </section>
+      <div class="app-main" id="top">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Education</span><span>/</span><strong>RSA workspace</strong></div>
+          <div class="topbar-actions">
+            <span class="saved-status"><span></span> Runs locally</span>
+            <a href="https://github.com/phandinhtuong/rsa-web-simulator" target="_blank" rel="noreferrer">View source ↗</a>
+          </div>
+        </header>
 
-    <section aria-labelledby="mechanism-heading">
-      <h2 id="mechanism-heading">What the app does</h2>
-      <h3>Encrypt</h3>
-      <p>
-        <strong>Input:</strong> plaintext plus the public key <code>(e, n)</code>.<br>
-        The browser converts the text to UTF-8 bytes. For each byte <code>m</code>, it calculates
-        <code>c = m<sup>e</sup> mod n</code> using square-and-multiply.<br>
-        <strong>Output:</strong> decimal ciphertext blocks separated by spaces.
-      </p>
-      <h3>Decrypt / cryptanalysis</h3>
-      <p>
-        <strong>Input:</strong> the space-separated ciphertext blocks plus the same public key
-        <code>(e, n)</code>.<br>
-        The app factors <code>n</code> into <code>p × q</code>, calculates
-        <code>φ(n) = (p − 1)(q − 1)</code>, and recovers the private exponent
-        <code>d = e<sup>−1</sup> mod φ(n)</code>. It then calculates
-        <code>m = c<sup>d</sup> mod n</code> for each block and decodes the resulting UTF-8 bytes.<br>
-        <strong>Output:</strong> the recovered plaintext.
-      </p>
-      <p>
-        For the example key: <code>p = 53</code>, <code>q = 61</code>,
-        <code>φ(n) = 3120</code>, and the recovered private exponent is <code>d = 2753</code>.
-      </p>
-    </section>
+        <main class="workspace">
+          <section class="page-heading" aria-labelledby="page-title">
+            <div>
+              <p>Cryptography · Coursework demo</p>
+              <h1 id="page-title">RSA encryption lab</h1>
+              <span>Encrypt text with a public key, then recover it by analyzing a small teaching key.</span>
+            </div>
+            <span class="version-chip">Browser edition</span>
+          </section>
 
-    <section aria-labelledby="rules-heading">
-      <h2 id="rules-heading">Input rules</h2>
-      <ul>
-        <li><code>e</code> must be a whole number greater than 1.</li>
-        <li><code>n</code> must be greater than 255 so every UTF-8 byte fits below the modulus.</li>
-        <li>For decryption, <code>n</code> must be a small product of two primes that this classroom demo can factor.</li>
-        <li><code>e</code> must be coprime with <code>φ(n)</code>, otherwise a private exponent does not exist.</li>
-        <li>Ciphertext must contain decimal blocks separated by spaces.</li>
-      </ul>
-      <p>
-        <strong>Why the values in the screenshot fail:</strong> <code>n = 5</code> is not greater
-        than 255. Use <code>e = 17</code> and <code>n = 3233</code> for the supplied example.
-      </p>
-    </section>
+          <section class="workspace-grid" id="simulator" aria-labelledby="simulator-title">
+            <article class="card simulator-card">
+              <header class="card-header">
+                <div><span class="card-icon purple">⌘</span><span><small>RSA service</small><h2 id="simulator-title">Encrypt or decrypt</h2></span></div>
+                <span class="ready-chip"><span></span> Ready</span>
+              </header>
 
-    <hr>
-    <h2>RSA simulator</h2>
-    <div>
-      <h3>Input text / ciphertext:</h3>
-      <p id="inputTextHelp">
-        Enter normal text before selecting Encrypt, or space-separated decimal blocks before
-        selecting Decrypt.
-      </p>
-      <input
-        type="text"
-        id="inputText"
-        name="inputText"
-        size="60"
-        placeholder="Example plaintext: HELLO"
-        aria-describedby="inputTextHelp"
-      >
+              <div class="example-banner">
+                <span class="info-icon">i</span>
+                <p><strong>New here?</strong> Load the verified teaching example, then follow the quick start guide.</p>
+                <button type="button" id="loadExampleButton">Load example</button>
+              </div>
+
+              <div class="form-section">
+                <div class="section-label"><span>01</span><div><strong>Message</strong><small>Plaintext when encrypting; decimal blocks when decrypting</small></div></div>
+                <label class="sr-only" for="inputText">Input text or ciphertext</label>
+                <textarea id="inputText" name="inputText" rows="5" placeholder="Enter text to encrypt, for example: HELLO" aria-describedby="inputTextHelp"></textarea>
+                <p class="field-help" id="inputTextHelp">For Decrypt, paste space-separated blocks such as 3000 28 2726 2726 1307.</p>
+              </div>
+
+              <div class="form-section">
+                <div class="section-label"><span>02</span><div><strong>Public key</strong><small>Both values are required</small></div></div>
+                <div class="key-fields">
+                  <label for="inputE"><span>Public exponent <code>e</code></span><input type="text" id="inputE" name="inputE" value="17" inputmode="numeric"><small>Whole number greater than 1</small></label>
+                  <label for="inputN"><span>Modulus <code>n</code></span><input type="text" id="inputN" name="inputN" value="3233" inputmode="numeric"><small>Greater than 255 · example: 53 × 61</small></label>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button class="primary-button" type="button" id="encryptButton">Encrypt message <span>→</span></button>
+                <button class="secondary-button" type="button" id="decryptButton">Decrypt &amp; analyze</button>
+              </div>
+
+              <div class="output-panel" id="outputPanel">
+                <div class="output-heading">
+                  <span><strong>Output</strong><small id="statusMessage">Waiting for an operation</small></span>
+                  <button type="button" id="useOutputButton">Use as input</button>
+                </div>
+                <label class="sr-only" for="output">RSA operation output</label>
+                <textarea id="output" name="output" rows="5" readonly placeholder="Results will appear here"></textarea>
+              </div>
+            </article>
+
+            <aside class="guide-column">
+              <article class="card side-card" id="quick-start">
+                <header class="compact-header"><span class="card-icon green">✓</span><div><small>Start here</small><h2>Quick start</h2></div></header>
+                <ol class="steps">
+                  <li><span>1</span><p>Keep <code>e = 17</code> and <code>n = 3233</code>.</p></li>
+                  <li><span>2</span><p>Enter <strong>HELLO</strong> and select <strong>Encrypt message</strong>.</p></li>
+                  <li><span>3</span><p>Select <strong>Use as input</strong> beside the result.</p></li>
+                  <li><span>4</span><p>Select <strong>Decrypt &amp; analyze</strong> to recover HELLO.</p></li>
+                </ol>
+              </article>
+
+              <article class="card side-card key-card">
+                <header class="compact-header"><span class="card-icon orange">#</span><div><small>Verified values</small><h2>Teaching key</h2></div></header>
+                <dl>
+                  <div><dt>Public key</dt><dd>(17, 3233)</dd></div>
+                  <div><dt>Prime factors</dt><dd>53 × 61</dd></div>
+                  <div><dt>φ(n)</dt><dd>3120</dd></div>
+                  <div><dt>Private exponent</dt><dd>2753</dd></div>
+                </dl>
+                <div class="expected-output"><span>Expected ciphertext for HELLO</span><code>3000 28 2726 2726 1307</code></div>
+              </article>
+            </aside>
+          </section>
+
+          <section class="content-section" id="mechanism" aria-labelledby="mechanism-title">
+            <div class="content-heading">
+              <div><p>Process model</p><h2 id="mechanism-title">How the mechanism works</h2></div>
+              <span>Four stages · entirely in your browser</span>
+            </div>
+            <div class="process-grid">
+              <article class="process-card"><span class="process-number">01</span><div class="process-icon purple">Aa</div><h3>Encode</h3><p>Plaintext becomes UTF-8 byte values between 0 and 255.</p><code>"A" → 65</code></article>
+              <article class="process-card"><span class="process-number">02</span><div class="process-icon blue">c</div><h3>Encrypt</h3><p>Each byte <code>m</code> becomes a ciphertext block using square-and-multiply.</p><code>c = m<sup>e</sup> mod n</code></article>
+              <article class="process-card"><span class="process-number">03</span><div class="process-icon orange">p·q</div><h3>Analyze</h3><p>The demo factors the small modulus and derives the private exponent.</p><code>n = p × q</code></article>
+              <article class="process-card"><span class="process-number">04</span><div class="process-icon green">m</div><h3>Decrypt</h3><p>Each block is reversed and the recovered bytes become UTF-8 text.</p><code>m = c<sup>d</sup> mod n</code></article>
+            </div>
+          </section>
+
+          <section class="card rules-card" id="input-rules" aria-labelledby="rules-title">
+            <div class="rules-copy"><p>Validation guide</p><h2 id="rules-title">Input rules</h2><span>These constraints keep the classroom demonstration valid and responsive.</span></div>
+            <ul class="rule-list">
+              <li><span>✓</span><p><code>e</code> must be a whole number greater than 1.</p></li>
+              <li><span>✓</span><p><code>n</code> must be greater than 255 so UTF-8 bytes fit below it.</p></li>
+              <li><span>✓</span><p>For decryption, <code>n</code> must be a small product of two primes.</p></li>
+              <li><span>✓</span><p><code>e</code> must be coprime with <code>φ(n)</code>.</p></li>
+              <li><span>✓</span><p>Ciphertext blocks must be decimal numbers separated by spaces.</p></li>
+            </ul>
+            <div class="error-callout"><span>!</span><p><strong>Why <code>e = 45</code>, <code>n = 5</code> fails</strong>The modulus 5 is not greater than 255. Start with <code>e = 17</code> and <code>n = 3233</code>.</p></div>
+          </section>
+
+          <details class="controller-card">
+            <summary><span><strong>Original controller test</strong><small>Unrelated to RSA · kept for compatibility</small></span><span>⌄</span></summary>
+            <div>
+              <p>The original PHP controller echoed a value. GitHub Pages cannot execute PHP, so this opens an equivalent static result page.</p>
+              <form action="controller.html" method="GET">
+                <label for="testInput">Test input</label>
+                <div><input type="text" id="testInput" name="testInput" placeholder="Enter any value"><button type="submit">Submit test</button></div>
+              </form>
+            </div>
+          </details>
+        </main>
+      </div>
     </div>
-    <div>
-      <h3>Public exponent e:</h3>
-      <p id="inputEHelp">A whole number greater than 1. The teaching example uses 17.</p>
-      <input type="text" id="inputE" name="inputE" value="17" inputmode="numeric" aria-describedby="inputEHelp"><br><br>
-      <h3>Modulus n:</h3>
-      <p id="inputNHelp">Must be greater than 255. The teaching example uses 3233 = 53 × 61.</p>
-      <input type="text" id="inputN" name="inputN" value="3233" inputmode="numeric" aria-describedby="inputNHelp"><br><br>
-    </div>
-    <div>
-      <button type="button" id="encryptButton">Encrypt</button>
-      <button type="button" id="decryptButton">Decrypt</button>
-    </div>
-    <div>
-      <h3>Output:</h3>
-      <p>Encrypt produces decimal blocks; Decrypt produces recovered text. Validation problems begin with “Error:”.</p>
-      <textarea id="output" name="output" rows="5" cols="60" readonly></textarea><br>
-      <button type="button" id="useOutputButton">Use output as input</button>
-    </div>
-
-    <hr>
-    <h2>Original controller test</h2>
-    <p>
-      This small form is unrelated to RSA. It reproduces the original PHP controller test by
-      showing the submitted value on a static GitHub Pages-compatible result page.
-    </p>
-    <form action="controller.html" method="GET">
-      <label for="testInput">Test input:</label>
-      <input type="text" id="testInput" name="testInput"><br>
-      <input type="submit" value="submit">
-    </form>
   </body>
 </html>

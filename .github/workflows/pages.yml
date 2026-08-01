@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           mkdir site
-          cp index.html controller.html textNumberTrans.js site/
+          cp index.html controller.html styles.css textNumberTrans.js site/
           touch site/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

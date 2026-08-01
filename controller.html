@@ -4,9 +4,15 @@
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
     <meta content="utf-8" http-equiv="encoding">
     <title>controller</title>
+    <link rel="stylesheet" href="styles.css">
   </head>
-  <body>
-    <span id="controllerOutput"></span>
+  <body class="controller-result-page">
+    <main class="controller-result-card">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <p>Controller test result</p>
+      <h1 id="controllerOutput"></h1>
+      <a href="index.html#top">← Back to RSA Web</a>
+    </main>
     <script>
       const input = new URLSearchParams(window.location.search).get("testInput") || "";
       document.getElementById("controllerOutput").textContent = "Input : " + input;
