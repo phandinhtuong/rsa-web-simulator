@@ -9,25 +9,111 @@
   <body>
     <h1>RSA Web</h1>
     <p><strong>Coursework demo only:</strong> textbook RSA without padding is not secure for real data.</p>
+
+    <section aria-labelledby="quick-start-heading">
+      <h2 id="quick-start-heading">Quick start</h2>
+      <p>
+        This page demonstrates both <strong>RSA encryption</strong> and a simple
+        <strong>cryptanalysis attack</strong> against small teaching keys. Use the included
+        example first:
+      </p>
+      <ol>
+        <li>Leave <strong>e = 17</strong> and <strong>n = 3233</strong>.</li>
+        <li>Enter <strong>HELLO</strong> in <em>Input text / ciphertext</em>.</li>
+        <li>
+          Select <strong>Encrypt</strong>. The output will be
+          <code>3000 28 2726 2726 1307</code>.
+        </li>
+        <li>Select <strong>Use output as input</strong>, then select <strong>Decrypt</strong>.</li>
+        <li>The output will return to <strong>HELLO</strong>.</li>
+      </ol>
+      <button type="button" id="loadExampleButton">Load HELLO example</button>
+    </section>
+
+    <section aria-labelledby="mechanism-heading">
+      <h2 id="mechanism-heading">What the app does</h2>
+      <h3>Encrypt</h3>
+      <p>
+        <strong>Input:</strong> plaintext plus the public key <code>(e, n)</code>.<br>
+        The browser converts the text to UTF-8 bytes. For each byte <code>m</code>, it calculates
+        <code>c = m<sup>e</sup> mod n</code> using square-and-multiply.<br>
+        <strong>Output:</strong> decimal ciphertext blocks separated by spaces.
+      </p>
+      <h3>Decrypt / cryptanalysis</h3>
+      <p>
+        <strong>Input:</strong> the space-separated ciphertext blocks plus the same public key
+        <code>(e, n)</code>.<br>
+        The app factors <code>n</code> into <code>p × q</code>, calculates
+        <code>φ(n) = (p − 1)(q − 1)</code>, and recovers the private exponent
+        <code>d = e<sup>−1</sup> mod φ(n)</code>. It then calculates
+        <code>m = c<sup>d</sup> mod n</code> for each block and decodes the resulting UTF-8 bytes.<br>
+        <strong>Output:</strong> the recovered plaintext.
+      </p>
+      <p>
+        For the example key: <code>p = 53</code>, <code>q = 61</code>,
+        <code>φ(n) = 3120</code>, and the recovered private exponent is <code>d = 2753</code>.
+      </p>
+    </section>
+
+    <section aria-labelledby="rules-heading">
+      <h2 id="rules-heading">Input rules</h2>
+      <ul>
+        <li><code>e</code> must be a whole number greater than 1.</li>
+        <li><code>n</code> must be greater than 255 so every UTF-8 byte fits below the modulus.</li>
+        <li>For decryption, <code>n</code> must be a small product of two primes that this classroom demo can factor.</li>
+        <li><code>e</code> must be coprime with <code>φ(n)</code>, otherwise a private exponent does not exist.</li>
+        <li>Ciphertext must contain decimal blocks separated by spaces.</li>
+      </ul>
+      <p>
+        <strong>Why the values in the screenshot fail:</strong> <code>n = 5</code> is not greater
+        than 255. Use <code>e = 17</code> and <code>n = 3233</code> for the supplied example.
+      </p>
+    </section>
+
+    <hr>
+    <h2>RSA simulator</h2>
     <div>
-      <h5>Input text:</h5><br>
-      <input type="text" id="inputText" name="inputText">
+      <h3>Input text / ciphertext:</h3>
+      <p id="inputTextHelp">
+        Enter normal text before selecting Encrypt, or space-separated decimal blocks before
+        selecting Decrypt.
+      </p>
+      <input
+        type="text"
+        id="inputText"
+        name="inputText"
+        size="60"
+        placeholder="Example plaintext: HELLO"
+        aria-describedby="inputTextHelp"
+      >
     </div>
     <div>
-      <h5>Input e:</h5><br>
-      <input type="text" id="inputE" name="inputE"><br><br>
-      <h5>Input n:</h5><br>
-      <input type="text" id="inputN" name="inputN"><br><br>
+      <h3>Public exponent e:</h3>
+      <p id="inputEHelp">A whole number greater than 1. The teaching example uses 17.</p>
+      <input type="text" id="inputE" name="inputE" value="17" inputmode="numeric" aria-describedby="inputEHelp"><br><br>
+      <h3>Modulus n:</h3>
+      <p id="inputNHelp">Must be greater than 255. The teaching example uses 3233 = 53 × 61.</p>
+      <input type="text" id="inputN" name="inputN" value="3233" inputmode="numeric" aria-describedby="inputNHelp"><br><br>
     </div>
     <div>
       <button type="button" id="encryptButton">Encrypt</button>
       <button type="button" id="decryptButton">Decrypt</button>
     </div>
     <div>
-      <h5>Output:</h5><br>
-      <textarea id="output" name="output" readonly></textarea>
+      <h3>Output:</h3>
+      <p>Encrypt produces decimal blocks; Decrypt produces recovered text. Validation problems begin with “Error:”.</p>
+      <textarea id="output" name="output" rows="5" cols="60" readonly></textarea><br>
+      <button type="button" id="useOutputButton">Use output as input</button>
     </div>
+
+    <hr>
+    <h2>Original controller test</h2>
+    <p>
+      This small form is unrelated to RSA. It reproduces the original PHP controller test by
+      showing the submitted value on a static GitHub Pages-compatible result page.
+    </p>
     <form action="controller.html" method="GET">
+      <label for="testInput">Test input:</label>
       <input type="text" id="testInput" name="testInput"><br>
       <input type="submit" value="submit">
     </form>

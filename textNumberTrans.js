@@ -91,3 +91,17 @@ function showResult(operation) {
 
 document.getElementById("encryptButton").addEventListener("click", () => showResult(encrypt));
 document.getElementById("decryptButton").addEventListener("click", () => showResult(decrypt));
+
+document.getElementById("loadExampleButton").addEventListener("click", () => {
+  document.getElementById("inputText").value = "HELLO";
+  document.getElementById("inputE").value = "17";
+  document.getElementById("inputN").value = "3233";
+  document.getElementById("output").value = "";
+});
+
+document.getElementById("useOutputButton").addEventListener("click", () => {
+  const output = document.getElementById("output").value;
+  if (output && !output.startsWith("Error:")) {
+    document.getElementById("inputText").value = output;
+  }
+});
